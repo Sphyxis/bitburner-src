@@ -7695,6 +7695,9 @@ export interface NS {
    * security level when this function is called. In order to hack a server you must first gain root access to that server
    * and also have the required hacking level.
    *
+   * Use {@link NS.getHackTime} to estimate the duration and {@link NS.hackAnalyze} to estimate the fraction
+   * of money a single thread can steal.
+   *
    * A script can hack a server from anywhere. It does not need to be running on the same
    * server to hack that server. For example, you can create a script that hacks the `foodnstuff`
    * server and run that script on any server in the game.
@@ -7734,7 +7737,8 @@ export interface NS {
    * multiplicative portion of server growth.
    *
    * To determine the effect of a single grow, obtain access to the Formulas API and use
-   * {@link HackingFormulas.growAmount | formulas.hacking.growPercent}, or invert {@link NS.growthAnalyze | growthAnalyze}.
+   * {@link HackingFormulas.growAmount | formulas.hacking.growAmount}, or invert {@link NS.growthAnalyze | growthAnalyze}.
+   * Use {@link NS.getGrowTime} to estimate the duration.
    *
    * To determine how many threads are needed to return a server to max money, obtain access to the Formulas API and use
    * {@link HackingFormulas.growThreads | formulas.hacking.growThreads}, or {@link NS.growthAnalyze} *if* the server will
@@ -7766,6 +7770,7 @@ export interface NS {
    * Use your hacking skills to attack a server’s security, lowering the server’s security level.
    * The runtime for this function depends on your hacking level and the target server’s security
    * level when this function is called.
+   * Use {@link NS.getWeakenTime} to estimate the duration.
    *
    * This function usually lowers the security level of the target server by 0.05 per thread, and only in unusual
    * situations does it do less. Use {@link NS.weakenAnalyze | weakenAnalyze} to determine the exact value.

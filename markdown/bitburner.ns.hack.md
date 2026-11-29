@@ -76,6 +76,8 @@ RAM cost: 0.1 GB
 
 Function that is used to try and hack servers to steal money and gain hacking experience. The runtime for this command depends on your hacking level and the target server’s security level when this function is called. In order to hack a server you must first gain root access to that server and also have the required hacking level.
 
+Use [NS.getHackTime()](./bitburner.ns.gethacktime.md) to estimate the duration and [NS.hackAnalyze()](./bitburner.ns.hackanalyze.md) to estimate the fraction of money a single thread can steal.
+
 A script can hack a server from anywhere. It does not need to be running on the same server to hack that server. For example, you can create a script that hacks the `foodnstuff` server and run that script on any server in the game.
 
 A successful `hack()` on a server will raise that server’s security level by 0.002 per thread. You can use [hackAnalyzeSecurity](./bitburner.ns.hackanalyzesecurity.md) to calculate the security increase for a number of threads.

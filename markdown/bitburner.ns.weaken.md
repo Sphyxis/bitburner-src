@@ -74,7 +74,7 @@ A promise that resolves to the value by which security was reduced.
 
 RAM cost: 0.15 GB
 
-Use your hacking skills to attack a server’s security, lowering the server’s security level. The runtime for this function depends on your hacking level and the target server’s security level when this function is called.
+Use your hacking skills to attack a server’s security, lowering the server’s security level. The runtime for this function depends on your hacking level and the target server’s security level when this function is called. Use [NS.getWeakenTime()](./bitburner.ns.getweakentime.md) to estimate the duration.
 
 This function usually lowers the security level of the target server by 0.05 per thread, and only in unusual situations does it do less. Use [weakenAnalyze](./bitburner.ns.weakenanalyze.md) to determine the exact value.
 
