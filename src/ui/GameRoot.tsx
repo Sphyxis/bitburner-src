@@ -371,7 +371,7 @@ export function GameRoot(): React.ReactElement {
       break;
     }
     case Page.StockMarket: {
-      mainPage = <StockMarketRoot stockMarket={StockMarket} />;
+      mainPage = <StockMarketRoot stockMarket={StockMarket} showBackButton={pages[1]?.page === Page.City} />;
       break;
     }
     case Page.City: {
