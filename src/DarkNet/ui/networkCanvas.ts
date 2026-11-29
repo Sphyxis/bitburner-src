@@ -13,8 +13,16 @@ import type { DarknetServer } from "../../Server/DarknetServer";
 import { getDarknetServerOrThrow } from "../utils/darknetServerUtils";
 
 export const drawOnCanvas = (canvas: HTMLCanvasElement, netDisplayDepth: number, labDepth: number) => {
-  const ctx = canvas?.getContext("2d");
-  if (!ctx || !canvas) {
+  // The scrollable map includes empty space for panning. The canvas only needs to cover connection endpoints.
+  const lastNetworkRow = Math.min(DarknetState.Network.length, netDisplayDepth) - 1;
+  const lastRow = labDepth < netDisplayDepth ? Math.max(lastNetworkRow, getNetDepth() + 0.5) : lastNetworkRow;
+  const width = MAP_BORDER_WIDTH + (DW_SERVER_WIDTH + DW_SERVER_GAP_LEFT) * (NET_WIDTH - 1) + DW_SERVER_WIDTH + 1;
+  const height = MAP_BORDER_WIDTH + (DW_SERVER_HEIGHT + DW_SERVER_GAP_TOP) * lastRow + DW_SERVER_HEIGHT + 1;
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
     console.error("Could not get canvas context");
     return;
   }

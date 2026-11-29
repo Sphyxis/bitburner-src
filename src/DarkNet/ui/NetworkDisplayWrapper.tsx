@@ -79,15 +79,12 @@ export function NetworkDisplayWrapper(): React.ReactElement {
   }, [rerender, labDepth]);
 
   useEffect(() => {
-    const clearSubscription = DarknetEvents.subscribe(() => updateDisplay());
-    draggableBackground.current?.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+    const clearSubscription = DarknetEvents.subscribe(updateDisplay);
     scrollTo(DarknetState.netViewTopScroll, DarknetState.netViewLeftScroll);
     updateDisplay();
 
-    return () => {
-      clearSubscription();
-    };
-  }, [updateDisplay, rerender, scrollTo]);
+    return clearSubscription;
+  }, [scrollTo, updateDisplay]);
 
   const allowAuth = (server: DarknetServer | null) =>
     !!server &&
@@ -163,9 +160,19 @@ export function NetworkDisplayWrapper(): React.ReactElement {
     return throttle(func, 200);
   }, []);
 
+  useEffect(() => {
+    const background = draggableBackground.current;
+    const preventScroll = (event: WheelEvent) => event.preventDefault();
+    background?.addEventListener("wheel", preventScroll, { passive: false });
+    return () => {
+      background?.removeEventListener("wheel", preventScroll);
+      throttledZoom.cancel();
+    };
+  }, [throttledZoom]);
+
   const handleZoom: WheelEventHandler<HTMLDivElement> = (wheelEvent) => {
     wheelEvent.stopPropagation();
-    throttledZoom(wheelEvent as unknown as WheelEvent);
+    throttledZoom(wheelEvent.nativeEvent);
   };
 
   const search = (selection: string, options: string[], searchTerm: string) => {
@@ -274,12 +281,7 @@ export function NetworkDisplayWrapper(): React.ReactElement {
           }}
           id={"draggableBackgroundTarget"}
         >
-          <canvas
-            ref={canvas}
-            width={DW_NET_WIDTH}
-            height={DW_NET_HEIGHT}
-            style={{ position: "absolute", zIndex: -1 }}
-          ></canvas>
+          <canvas ref={canvas} style={{ position: "absolute", zIndex: -1 }}></canvas>
           {darkWebRoot && <ServerStatusBox server={darkWebRoot} enableAuth={true} classes={classes} />}
           {DarknetState.Network.slice(0, netDisplayDepth).map((row) =>
             row.map(
