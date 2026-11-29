@@ -18,6 +18,9 @@ Some will have very high security and will need many ports opened.
 In order to open ports on another [server](servers.md), you will need to run programs that attack the [server](servers.md) to open specific ports.
 These programs can be coded once your hacking skill gets high enough, or they can be purchased if you can find a seller.
 
+Opening ports on your own servers, including `home`, is harmless because you already have root access.
+[Netscript ports](../../../../../markdown/bitburner.port.md) are separate queues that scripts use to exchange data.
+
 **There are two ways to execute port-opening programs and the NUKE virus:**
 
 - Connect to the target [server](servers.md) through the [Terminal](terminal.md) and use the `run` command: `$ run [programName]`
