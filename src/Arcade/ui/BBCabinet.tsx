@@ -13,12 +13,14 @@ const style = {
 
 export function BBCabinetRoot(): React.ReactElement {
   useEffect(() => {
-    window.addEventListener("message", function (this: Window, ev: MessageEvent<boolean>) {
+    const onMessage = (ev: MessageEvent<boolean>) => {
       if (ev.isTrusted && ev.origin == "https://bitburner-official.github.io" && ev.data === true) {
         Player.giveExploit(Exploit.TrueRecursion);
       }
-    });
-  });
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
   // prettier-ignore
   const joystick =
     <>
