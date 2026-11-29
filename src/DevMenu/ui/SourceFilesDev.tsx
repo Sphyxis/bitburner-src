@@ -13,6 +13,7 @@ import {
 import { validBitNodes } from "../../BitNode/Constants";
 import { DeleteServer, disconnectServers, GetAllServers } from "../../Server/AllServers";
 import { HacknetServer } from "../../Hacknet/HacknetServer";
+import { killServerScripts } from "../../Netscript/killWorkerScript";
 import { AutoExpandAccordion } from "../../ui/AutoExpand/AutoExpandAccordion";
 import { getDarkscapeNavigator } from "../../DarkNet/effects/effects";
 import { dialogBoxCreate } from "../../ui/React/DialogBox";
@@ -45,6 +46,7 @@ export function SourceFilesDev({ parentRerender }: { parentRerender: () => void 
             if (!(server instanceof HacknetServer)) {
               continue;
             }
+            killServerScripts(server, "Server shut down.");
             disconnectServers(server, Player.getHomeComputer());
             DeleteServer(server.hostname);
           }

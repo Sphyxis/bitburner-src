@@ -95,6 +95,7 @@ function stopAndCleanUpWorkerScript(ws: WorkerScript): void {
  */
 function removeWorkerScript(workerScript: WorkerScript): void {
   const ip = workerScript.hostname;
+  workerScripts.delete(workerScript.pid);
 
   // Get the server on which the script runs
   const server = GetServer(ip);
@@ -119,7 +120,6 @@ function removeWorkerScript(workerScript: WorkerScript): void {
   // Update ram used. Reround to prevent accumulation of error.
   server.updateRamUsed(roundToTwo(server.ramUsed - rs.ramUsage * rs.threads));
 
-  workerScripts.delete(workerScript.pid);
   if (rs.temporary === false) {
     AddRecentScript(workerScript);
   }

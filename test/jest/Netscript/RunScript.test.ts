@@ -2,9 +2,14 @@ import type { ScriptFilePath } from "../../../src/Paths/ScriptFilePath";
 import { runScriptFromScript, startWorkerScript } from "../../../src/NetscriptWorker";
 import { workerScripts } from "../../../src/Netscript/WorkerScripts";
 import { RunningScript } from "../../../src/Script/RunningScript";
-import { GetServerOrThrow } from "../../../src/Server/AllServers";
+import { DeleteServer, GetServerOrThrow } from "../../../src/Server/AllServers";
 import { AlertEvents } from "../../../src/ui/React/AlertManager";
-import { fixDoImportIssue, initGameEnvironment, setupBasicTestingEnvironment } from "../Utilities";
+import {
+  fixDoImportIssue,
+  getWorkerScriptAndNS,
+  initGameEnvironment,
+  setupBasicTestingEnvironment,
+} from "../Utilities";
 import { Terminal } from "../../../src/Terminal";
 import { runScript } from "../../../src/Terminal/commands/runScript";
 import { Player } from "@player";
@@ -14,6 +19,7 @@ import { WorkerScript } from "../../../src/Netscript/WorkerScript";
 import { NetscriptFunctions } from "../../../src/NetscriptFunctions";
 import type { PositiveInteger } from "../../../src/types";
 import { ErrorState } from "../../../src/ErrorHandling/ErrorState";
+import { killWorkerScript } from "../../../src/Netscript/killWorkerScript";
 
 fixDoImportIssue();
 
@@ -79,6 +85,18 @@ afterEach(() => {
   ErrorState.ActiveError = null;
   ErrorState.Errors.length = 0;
   ErrorState.UnreadErrors = 0;
+});
+
+test("Worker cleanup removes scripts whose server has already been deleted", () => {
+  const { ws } = getWorkerScriptAndNS("n00dles");
+  workerScripts.set(ws.pid, ws);
+  DeleteServer(ws.hostname);
+  jest.spyOn(console, "error").mockImplementation(() => {});
+
+  killWorkerScript(ws);
+
+  expect(ws.stopFlag).toBe(true);
+  expect(workerScripts.has(ws.pid)).toBe(false);
 });
 
 test("Netscript execution", async () => {
