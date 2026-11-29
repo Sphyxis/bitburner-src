@@ -1,5 +1,12 @@
+import { createElement, Fragment } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { addAlias, removeAlias } from "../../../src/Alias";
+import { root } from "../../../src/Paths/Directory";
+import { resolveTextFilePath } from "../../../src/Paths/TextFilePath";
+import { Player } from "../../../src/Player";
+import { prestigeAllServers } from "../../../src/Server/AllServers";
 import { Terminal } from "../../../src/Terminal";
-import { Output } from "../../../src/Terminal/OutputTypes";
+import { Output, RawOutput } from "../../../src/Terminal/OutputTypes";
 
 describe("Terminal timedAction", () => {
   beforeEach(() => {
@@ -50,4 +57,37 @@ describe("Terminal timedAction", () => {
     const lastOutput = Terminal.outputHistory[Terminal.outputHistory.length - 1] as Output;
     expect(lastOutput.text).toContain("Cancelled hack");
   });
+});
+
+describe("Terminal ls", () => {
+  beforeEach(() => {
+    prestigeAllServers();
+    Player.init();
+    Terminal.setcwd(root);
+    Terminal.clear();
+    addAlias("dir", "ls -l");
+    const home = Player.getHomeComputer();
+    for (const filename of ["notes/child.txt", "root-child.txt"]) {
+      const path = resolveTextFilePath(filename);
+      if (!path) throw new Error(`Invalid test file path: ${filename}`);
+      home.writeToTextFile(path, "file content");
+    }
+  });
+
+  afterEach(() => {
+    removeAlias("dir");
+  });
+
+  test.each(["ls notes -l", "ls -l notes", "ls --grep child -l notes", "dir notes"])(
+    "%s lists the requested directory",
+    async (command) => {
+      await Terminal.executeCommands(command);
+
+      const files = Terminal.outputHistory.filter((entry) => entry instanceof RawOutput);
+      const markup = files.map(({ raw }) => renderToStaticMarkup(createElement(Fragment, null, raw))).join("");
+      expect(markup).toContain("child.txt");
+      expect(markup).not.toContain("root-child.txt");
+      expect(files).toHaveLength(1);
+    },
+  );
 });

@@ -15,13 +15,7 @@ import libarg from "arg";
 import { showLiterature } from "../../Literature/LiteratureHelpers";
 import { showMessage } from "../../Message/MessageHelpers";
 import { FilePath, combinePath, removeDirectoryFromPath } from "../../Paths/FilePath";
-import {
-  Directory,
-  directoryExistsOnServer,
-  getFirstDirectoryInPath,
-  resolveDirectory,
-  root,
-} from "../../Paths/Directory";
+import { Directory, directoryExistsOnServer, getFirstDirectoryInPath, resolveDirectory } from "../../Paths/Directory";
 import { isMember } from "../../utils/EnumHelper";
 import { Settings } from "../../Settings/Settings";
 import { formatBytes, formatRam } from "../../ui/formatNumber";
@@ -50,6 +44,7 @@ export function ls(args: (string | number | boolean)[], server: BaseServer): und
     | { type: FileType.TextFile; segments: TextFilePath[] };
 
   interface LSFlags {
+    _: (string | number | boolean)[];
     ["-l"]: boolean;
     ["-h"]: boolean;
     ["--grep"]: string;
@@ -83,9 +78,9 @@ export function ls(args: (string | number | boolean)[], server: BaseServer): und
   }
 
   let baseDirectory = Terminal.currDir;
-  // Parse first argument which should be a directory.
-  if (args[0] && typeof args[0] == "string" && !args[0].startsWith("-")) {
-    const directory = resolveDirectory(args[0], args[0].startsWith("/") ? root : Terminal.currDir);
+  const [directoryArg] = flags._;
+  if (typeof directoryArg === "string" && directoryArg) {
+    const directory = resolveDirectory(directoryArg, Terminal.currDir);
     if (directory !== null && directoryExistsOnServer(directory, server)) {
       baseDirectory = directory;
     } else return incorrectUsage();

@@ -370,7 +370,7 @@ export const HelpTexts: Record<string, string[]> = {
     "The ls command, with no arguments, prints all files and directories on the current server's directory to the Terminal screen. ",
     "The files will be displayed in alphabetical order. ",
     " ",
-    "The 'dir' optional parameter can be used to display files/directories in another directory.",
+    "The 'dir' optional parameter can be used to display files/directories in another directory. Options may come before or after it.",
     " ",
     "The '-l' optional parameter allows you to force each item onto a single line, displaying two columns for the script's RAM usage and filesize.",
     " ",
