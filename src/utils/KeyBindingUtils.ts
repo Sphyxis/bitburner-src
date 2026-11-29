@@ -7,6 +7,7 @@ export enum ScriptEditorAction {
   Save = "ScriptEditor-Save",
   GoToTerminal = "ScriptEditor-GoToTerminal",
   Run = "ScriptEditor-Run",
+  CloseFile = "ScriptEditor-CloseFile",
 }
 
 export const SpoilerKeyBindingTypes = [
@@ -40,7 +41,11 @@ export const GoToPageKeyBindingTypes = [
   ...SpoilerKeyBindingTypes,
 ] as const;
 
-export const ScriptEditorActionBindingTypes = [ScriptEditorAction.Save, ScriptEditorAction.GoToTerminal];
+export const ScriptEditorActionBindingTypes = [
+  ScriptEditorAction.Save,
+  ScriptEditorAction.GoToTerminal,
+  ScriptEditorAction.CloseFile,
+];
 
 export const KeyBindingTypes = [...GoToPageKeyBindingTypes, ...ScriptEditorActionBindingTypes] as const;
 
@@ -262,6 +267,16 @@ export const DefaultKeyBindings: Record<KeyBindingType, [KeyCombination | null, 
       shift: false,
       meta: false,
       key: "Q",
+    },
+    null,
+  ],
+  [ScriptEditorAction.CloseFile]: [
+    {
+      control: true,
+      alt: false,
+      shift: true,
+      meta: false,
+      key: "Y",
     },
     null,
   ],

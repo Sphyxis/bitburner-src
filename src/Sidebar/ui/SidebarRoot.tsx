@@ -247,6 +247,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
         case ScriptEditorAction.Save:
         case ScriptEditorAction.GoToTerminal:
         case ScriptEditorAction.Run:
+        case ScriptEditorAction.CloseFile:
           return false;
         default:
           throwIfReachable(keyBindingType);

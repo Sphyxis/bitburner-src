@@ -11,6 +11,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { Settings } from "../../Settings/Settings";
 import { EditorEvents } from "../EditorData";
 import { useRerender } from "../../ui/React/hooks";
+import { CurrentKeyBindings, parseKeyCombinationsToString, ScriptEditorAction } from "../../utils/KeyBindingUtils";
 import { getTabId } from "./utils";
 import type { ContentFilePath } from "../../Paths/ContentFile";
 
@@ -81,6 +82,7 @@ export function Tab({ provided, tabId, isActive, isExternal, isUnsaved, onClick,
     maxHeight: tabIconHeight,
     ...colorProps,
   };
+  const closeShortcut = isActive && parseKeyCombinationsToString(CurrentKeyBindings[ScriptEditorAction.CloseFile]);
 
   const tabRef = useRef<HTMLDivElement | null>(null);
 
@@ -139,9 +141,11 @@ export function Tab({ provided, tabId, isActive, isExternal, isUnsaved, onClick,
           <SyncIcon fontSize="small" />
         </Button>
       </Tooltip>
-      <Button onClick={onClose} style={iconButtonStyle}>
-        <CloseIcon fontSize="small" />
-      </Button>
+      <Tooltip title={closeShortcut ? `Close file (${closeShortcut})` : "Close file"}>
+        <Button aria-label={`Close ${tabId}`} onClick={onClose} style={iconButtonStyle}>
+          <CloseIcon fontSize="small" />
+        </Button>
+      </Tooltip>
     </div>
   );
 }

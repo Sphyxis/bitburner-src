@@ -577,9 +577,23 @@ function Root(props: IProps): React.ReactElement {
 
   function onCloseCurrentTab(): void {
     const currIndex = currentTabIndex();
-    if (currIndex !== undefined) {
+    if (currIndex !== undefined && currIndex >= 0) {
       onTabClose(currIndex);
     }
+  }
+
+  function closeOnShortcut(event: React.KeyboardEvent<HTMLDivElement>): void {
+    if (Settings.DisableHotkeys || event.repeat || !event.currentTarget.contains(event.target as Node)) return;
+
+    const keyBindings = determineKeyBindingTypes(
+      CurrentKeyBindings,
+      convertKeyboardEventToKeyCombination(event.nativeEvent),
+    );
+    if (!keyBindings.has(ScriptEditorAction.CloseFile)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    onCloseCurrentTab();
   }
 
   function onUnmountEditor() {
@@ -615,6 +629,7 @@ function Root(props: IProps): React.ReactElement {
   return (
     <>
       <div
+        onKeyDown={closeOnShortcut}
         style={{
           display: currentScript !== null ? "flex" : "none",
           height: "100%",
