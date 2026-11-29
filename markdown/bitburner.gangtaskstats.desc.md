@@ -4,7 +4,7 @@
 
 ## GangTaskStats.desc property
 
-Task Description
+Task description as HTML. See [ns.printRaw()](./bitburner.ns.printraw.md) for rendering HTML in script logs.
 
 **Signature:**
 

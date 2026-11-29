@@ -981,7 +981,7 @@ interface GangOtherInfoObject {
 interface GangTaskStats {
   /** Task name */
   name: string;
-  /** Task Description */
+  /** Task description as HTML. See {@link NS.printRaw | ns.printRaw()} for rendering HTML in script logs. */
   desc: string;
   /** Is a task of a hacking gang */
   isHacking: boolean;

@@ -164,7 +164,7 @@ string
 
 </td><td>
 
-Task Description
+Task description as HTML. See [ns.printRaw()](./bitburner.ns.printraw.md) for rendering HTML in script logs.
 
 
 </td></tr>
