@@ -64,8 +64,20 @@ type ANSIITypographyProps = {
 };
 
 export const ANSIITypography = React.memo(function ANSIITypography(props: ANSIITypographyProps): React.ReactElement {
-  const text = String(props.text);
   const { classes } = useStyles();
+  return (
+    <Typography
+      component={"div"}
+      classes={{ root: lineClass(classes, props.color) }}
+      paragraph={false}
+      sx={{ ...(props.styles ?? {}) }}
+    >
+      <ANSIText text={String(props.text)} styles={props.styles} />
+    </Typography>
+  );
+});
+
+export function ANSIText({ text, styles }: { text: string; styles?: React.CSSProperties }): React.ReactElement {
   const parts = [];
 
   // Build a look-alike regex match to place at the front of the matches list
@@ -89,26 +101,19 @@ export const ANSIITypography = React.memo(function ANSIITypography(props: ANSIIT
         parts.push({ code: m.groups.code, text: partText });
       }
     });
-  }
-  if (parts.length === 0) {
-    // For example, if the string was empty or there were no escape sequence matches
-    parts.push({ code: null, text: text });
+  } else {
+    parts.push({ code: null, text });
   }
   return (
-    <Typography
-      component={"div"}
-      classes={{ root: lineClass(classes, props.color) }}
-      paragraph={false}
-      sx={{ ...(props.styles ?? {}) }}
-    >
+    <>
       {parts.map((part, i) => (
-        <span key={i} style={{ ...ansiCodeStyle(part.code), ...(props.styles ?? {}) }}>
+        <span key={i} style={{ ...ansiCodeStyle(part.code), ...styles }}>
           {part.text}
         </span>
       ))}
-    </Typography>
+    </>
   );
-});
+}
 
 function ansiCodeStyle(code: string | null): Record<string, any> {
   // The ANSI colors actually have the dark color set as default and require extra work to get
@@ -233,7 +238,7 @@ function ansiCodeStyle(code: string | null): Record<string, any> {
   // If a background color is set, add slight padding to increase the background fill area.
   // This was previously display:inline-block, but that has display errors when line breaks are used.
   if (style.backgroundColor) {
-    style.padding = "var(--padForFlushBg) 0px";
+    style.padding = "var(--padForFlushBg, 0px) 0px";
   }
   return style;
 }

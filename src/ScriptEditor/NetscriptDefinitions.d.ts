@@ -9531,7 +9531,7 @@ export interface NS {
    * @remarks
    * RAM cost: 0 GB
    *
-   * @param msg - Message in the toast.
+   * @param msg - Message in the toast. Supports ANSI color codes.
    * @param variant - Type of toast. Must be one of success, info, warning, error. Defaults to success.
    * @param duration - Duration of toast in ms. Can also be `null` to create a persistent toast. Defaults to 2000.
    */

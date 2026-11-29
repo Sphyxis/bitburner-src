@@ -42,7 +42,7 @@ string
 
 </td><td>
 
-Message in the toast.
+Message in the toast. Supports ANSI color codes.
 
 
 </td></tr>
