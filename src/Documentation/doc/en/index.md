@@ -1,5 +1,7 @@
 # Documentation
 
+New to Bitburner? The beginner's guide walks you through your first scripts and introduces the Terminal, servers, and factions. The basic and advanced mechanics sections explain how the game works. Use the NS API documentation to look up functions when writing scripts.
+
 ## Guides
 
 - [Beginner's guide](help/getting_started.md)
