@@ -79,6 +79,7 @@ import nsDoc_bitburner_augmentpair_cost_md from "../../markdown/bitburner.augmen
 import nsDoc_bitburner_augmentpair_md from "../../markdown/bitburner.augmentpair.md?raw";
 import nsDoc_bitburner_augmentpair_name_md from "../../markdown/bitburner.augmentpair.name.md?raw";
 import nsDoc_bitburner_autocompletedata_command_md from "../../markdown/bitburner.autocompletedata.command.md?raw";
+import nsDoc_bitburner_autocompletedata_currentarg_md from "../../markdown/bitburner.autocompletedata.currentarg.md?raw";
 import nsDoc_bitburner_autocompletedata_enums_md from "../../markdown/bitburner.autocompletedata.enums.md?raw";
 import nsDoc_bitburner_autocompletedata_filename_md from "../../markdown/bitburner.autocompletedata.filename.md?raw";
 import nsDoc_bitburner_autocompletedata_flags_md from "../../markdown/bitburner.autocompletedata.flags.md?raw";
@@ -1727,6 +1728,7 @@ AllPages["nsDoc/bitburner.augmentpair.cost.md"] = nsDoc_bitburner_augmentpair_co
 AllPages["nsDoc/bitburner.augmentpair.md"] = nsDoc_bitburner_augmentpair_md;
 AllPages["nsDoc/bitburner.augmentpair.name.md"] = nsDoc_bitburner_augmentpair_name_md;
 AllPages["nsDoc/bitburner.autocompletedata.command.md"] = nsDoc_bitburner_autocompletedata_command_md;
+AllPages["nsDoc/bitburner.autocompletedata.currentarg.md"] = nsDoc_bitburner_autocompletedata_currentarg_md;
 AllPages["nsDoc/bitburner.autocompletedata.enums.md"] = nsDoc_bitburner_autocompletedata_enums_md;
 AllPages["nsDoc/bitburner.autocompletedata.filename.md"] = nsDoc_bitburner_autocompletedata_filename_md;
 AllPages["nsDoc/bitburner.autocompletedata.flags.md"] = nsDoc_bitburner_autocompletedata_flags_md;

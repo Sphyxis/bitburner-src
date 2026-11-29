@@ -58,6 +58,25 @@ For example, if you type `[Space]run test.js[Space][Space][Space][Press tab to u
 </td></tr>
 <tr><td>
 
+[currentArg](./bitburner.autocompletedata.currentarg.md)
+
+
+</td><td>
+
+
+</td><td>
+
+string
+
+
+</td><td>
+
+The raw text being completed. An empty string means completion is starting a new argument.
+
+
+</td></tr>
+<tr><td>
+
 [enums](./bitburner.autocompletedata.enums.md)
 
 

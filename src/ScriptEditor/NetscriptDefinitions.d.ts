@@ -11774,6 +11774,8 @@ interface AutocompleteData {
    * contain all space characters (1 space character before "run" and 3 space characters after ".js").
    */
   command: string;
+  /** The raw text being completed. An empty string means completion is starting a new argument. */
+  currentArg: string;
 }
 
 /**

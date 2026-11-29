@@ -37,6 +37,8 @@ AutocompleteData is an object with the following properties;
   {
     // The command being run, as seen on the terminal.
     command:
+    // The raw text of the argument being completed, or an empty string for a new argument.
+    currentArg:
     // The ns.enums object with various in-game strings.
     enums:
     // The name of the script file containing the autocomplete function.
@@ -80,6 +82,8 @@ export function autocomplete(data, args) {
 ## args
 
 The args array is also passed to the autocomplete function as a second parameter. Similar to ns.args passed to `main` in normal scripts, this array contains the arguments currently inputted into the terminal.
+
+Use `data.currentArg` to distinguish `run script.js example` (completing `example`) from `run script.js example ` (starting the next argument). The `args` array is the same for both inputs.
 
 This can be used to remove already passed arguments from the autocomplete suggestions.
 

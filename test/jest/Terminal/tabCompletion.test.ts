@@ -217,6 +217,17 @@ describe("getTabCompletionPossibilities", function () {
     listServersAutocomplete.mockClear();
   });
 
+  it("tells script autocomplete whether an argument is already being typed", async () => {
+    writeFiles();
+    const autocomplete = setUpAutocompleteFunction("temp.js");
+
+    await getTabCompletionPossibilities("run temp.js abc");
+    await getTabCompletionPossibilities("run temp.js abc ");
+
+    expect(autocomplete).toHaveBeenNthCalledWith(1, expect.objectContaining({ currentArg: "abc" }), ["abc"]);
+    expect(autocomplete).toHaveBeenNthCalledWith(2, expect.objectContaining({ currentArg: "" }), ["abc"]);
+  });
+
   it("completes the cat command", async () => {
     writeFiles();
     const cattableFilePaths = [

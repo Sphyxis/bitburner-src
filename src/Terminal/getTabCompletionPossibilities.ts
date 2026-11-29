@@ -381,6 +381,7 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
         })),
       ).flat(),
       command: terminalText,
+      currentArg: currentText,
     };
     let pos: string[] = [];
     let pos2: string[] = [];
