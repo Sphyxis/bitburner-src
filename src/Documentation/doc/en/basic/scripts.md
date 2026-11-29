@@ -66,6 +66,10 @@ For example, if a script run with 1 thread is able to hack \$10,000, then runnin
 
 When "multithreading" a script, the total [RAM](ram.md) cost can be calculated by simply multiplying the [RAM](ram.md) cost of a single instance of your script by the number of threads you will use. [See [`ns.getScriptRam()`](../../../../../markdown/bitburner.ns.getscriptram.md) or the `mem` terminal command detailed below]
 
+## Debugging scripts
+
+The Script Editor shows the current cursor line and column below the editor. Use those numbers to locate the position reported in an error.
+
 ## Never-ending scripts
 
 Sometimes it might be necessary for a script to never end and keep doing a particular task.

@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import * as monaco from "monaco-editor";
+import Typography from "@mui/material/Typography";
 
 import netscriptDefinitions from "../NetscriptDefinitions.d.ts?raw";
 /**
@@ -30,6 +31,7 @@ export function Editor({ onMount, onChange, onUnmount }: EditorProps) {
   const containerDiv = useRef<HTMLDivElement | null>(null);
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const subscription = useRef<monaco.IDisposable | null>(null);
+  const [position, setPosition] = useState<monaco.Position | null>(null);
 
   const { options } = useScriptEditorContext();
 
@@ -63,6 +65,13 @@ export function Editor({ onMount, onChange, onUnmount }: EditorProps) {
 
     // After initializing monaco editor
     onMount(editorRef.current);
+    setPosition(editorRef.current.getPosition());
+    const cursorSubscription = editorRef.current.onDidChangeCursorPosition((event) => {
+      setPosition(event.position);
+    });
+    const modelSubscription = editorRef.current.onDidChangeModel(() => {
+      setPosition(editorRef.current?.getPosition() ?? null);
+    });
     subscription.current = editorRef.current.onDidChangeModelContent(() => {
       onChange(editorRef.current?.getValue());
     });
@@ -81,6 +90,8 @@ export function Editor({ onMount, onChange, onUnmount }: EditorProps) {
     // Unmounting
     return () => {
       onUnmount();
+      cursorSubscription.dispose();
+      modelSubscription.dispose();
       subscription.current?.dispose();
       monaco.editor.getModels().forEach((model) => model.dispose());
       editorRef.current?.dispose();
@@ -90,5 +101,14 @@ export function Editor({ onMount, onChange, onUnmount }: EditorProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <div ref={containerDiv} style={{ height: "1px", width: "100%", flexGrow: 1 }} />;
+  return (
+    <>
+      <div ref={containerDiv} style={{ height: "1px", width: "100%", flexGrow: 1 }} />
+      {position && (
+        <Typography variant="caption" color="text.secondary" align="right" sx={{ mr: 1 }}>
+          Line {position.lineNumber}, Column {position.column}
+        </Typography>
+      )}
+    </>
+  );
 }
