@@ -6,15 +6,7 @@ Alternatively, the shortcut Alt + t can be used to open the Terminal.
 
 ## Filesystem (Directories)
 
-The Terminal contains a very basic filesystem to help you organize files into different directories.
-Note that this is **not** a _true_ filesystem implementation and instead relies almost entirely on string manipulation.
-For this reason, some features found in real-world filesystems do not exist in our Terminal. For example:
-
-- Tab autocompletion does not work with relative paths
-- **`mv` and `rm` commands only accept full filepaths in their arguments.**
-  **They do not act on directories.**
-
-These features are typically in Linux filesystems and have not yet been added to the game.
+The Terminal supports absolute and relative paths. Tab completion can follow relative directories.
 
 ## Directories
 
@@ -37,8 +29,7 @@ Files in the root directory do not need to begin with a forward slash:
 thisIsAFileInTheRootDirectory.txt
 ```
 
-Note that **there is no way to manually create or remove directories.**
-Creation and deletion of "directories" is automatically handled as you create, rename, or delete files in game.
+Directories exist as long as they contain files. Use `rm -r` to remove a directory and its contents. Use `mv` to move individual files.
 
 ## Absolute vs Relative Paths
 

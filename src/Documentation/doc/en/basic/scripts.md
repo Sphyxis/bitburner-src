@@ -35,17 +35,17 @@ If searching by filename, arguments must be an **exact** match - both the order 
 
 ## Referencing Other Scripts
 
-In order to reference a file, `functions` require the **full** absolute file path.
-For example
+Netscript functions such as `ns.run()` and `ns.rm()` resolve paths starting with `./` or `../` from the directory of the script making the call. Paths such as `logs/results.txt` and `/logs/results.txt` both start at the root of the target server.
+
+For example, a script at `/scripts/main.js` can use these paths:
 
 ```js
-ns.run("/scripts/hacking/helpers.myHelperScripts.js");
+ns.run("./helpers/worker.js"); // /scripts/helpers/worker.js
 ns.rm("/logs/myHackingLogs.txt");
-ns.rm("thisIsAFileInTheRootDirectory.txt");
+ns.rm("/thisIsAFileInTheRootDirectory.txt");
 ```
 
-A full file path **must** begin with a forward slash (/) if that file is not in the root directory.
-For details on references in terminal commands, see [Terminal](terminal.md).
+The [Terminal](terminal.md) resolves relative paths from its current directory.
 
 ## Script Arguments
 
