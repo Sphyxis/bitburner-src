@@ -84,7 +84,14 @@ export function Val({ name, color }: ValProps): React.ReactElement {
       </Tooltip>
     );
   }
-  return <Typography color={color}>{formattedVals[name]()}</Typography>;
+  return (
+    <Typography
+      color={color}
+      sx={name === "Money" ? { minWidth: "12ch", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" } : undefined}
+    >
+      {formattedVals[name]()}
+    </Typography>
+  );
 }
 
 interface DataRowProps {
