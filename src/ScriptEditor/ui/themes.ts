@@ -131,7 +131,7 @@ export function makeTheme(theme: IScriptEditorTheme): editor.IStandaloneThemeDat
     },
     {
       token: "number",
-      foreground: theme.common.accent,
+      foreground: theme.syntax.constant,
     },
     {
       token: "delimiter",
@@ -152,7 +152,7 @@ export function makeTheme(theme: IScriptEditorTheme): editor.IStandaloneThemeDat
     },
     {
       token: "otherkeyvars",
-      foreground: theme.common.accent,
+      foreground: theme.syntax.constant,
     },
     {
       token: "this",
