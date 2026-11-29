@@ -1,7 +1,7 @@
 import type { Sleeve } from "../Sleeve";
 
 import React from "react";
-import { MenuItem, Select, SelectChangeEvent } from "@mui/material";
+import { FormHelperText, MenuItem, Select, SelectChangeEvent } from "@mui/material";
 
 import { Player } from "@player";
 import {
@@ -308,6 +308,9 @@ export function TaskSelector(props: IProps): React.ReactElement {
             ))}
           </Select>
         </>
+      )}
+      {s0 === "Perform Bladeburner Actions" && s1 === BladeburnerGeneralActionName.Training && (
+        <FormHelperText>Training spends stamina from your shared Bladeburner pool.</FormHelperText>
       )}
     </>
   );
