@@ -13,6 +13,7 @@ function getDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (!window.indexedDB) {
       reject(new Error("This browser does not support IndexedDB"));
+      return;
     }
     /**
      * DB is called bitburnerSave
@@ -26,6 +27,7 @@ function getDB(): Promise<IDBDatabase> {
      * https://github.com/bitburner-official/bitburner-src/pull/2590
      */
     const indexedDbRequest: IDBOpenDBRequest = window.indexedDB.open("bitburnerSave", 2);
+    let blocked = false;
 
     // This is called when there's no db to begin with. It's important, don't remove it.
     indexedDbRequest.onupgradeneeded = function (this: IDBRequest<IDBDatabase>) {
@@ -42,10 +44,9 @@ function getDB(): Promise<IDBDatabase> {
       }
       reject(this.error ?? new Error("Cannot open a connection to IndexedDB"));
     };
-    indexedDbRequest.onblocked = function (this: IDBRequest<IDBDatabase>) {
-      reject(
-        new Error("Database in use by another tab. Please close all other Bitburner tabs.", { cause: this.error }),
-      );
+    indexedDbRequest.onblocked = function () {
+      blocked = true;
+      reject(new Error("Database in use by another tab. Please close all other Bitburner tabs."));
     };
 
     indexedDbRequest.onsuccess = function (this: IDBRequest<IDBDatabase>) {
@@ -55,9 +56,23 @@ function getDB(): Promise<IDBDatabase> {
         reject(new Error("Database opened successfully, but the result is somehow falsy."));
         return;
       }
+      // An open request can still succeed after reporting that another connection blocked it.
+      if (blocked) {
+        db.close();
+        return;
+      }
       resolve(db);
     };
   });
+}
+
+function createSaveTransaction(db: IDBDatabase, mode: IDBTransactionMode, options?: IDBTransactionOptions) {
+  try {
+    return db.transaction("savestring", mode, options);
+  } finally {
+    // Closing waits for pending transactions to finish and releases the connection even if creation failed.
+    db.close();
+  }
 }
 
 /**
@@ -73,7 +88,7 @@ function getDB(): Promise<IDBDatabase> {
 export async function load(skipCheckingLoadedData = false): Promise<SaveData | undefined> {
   const db = await getDB();
   return new Promise((resolve, reject) => {
-    const transaction = db.transaction(["savestring"], "readonly");
+    const transaction = createSaveTransaction(db, "readonly");
     const rejectHandler = () => {
       reject(transaction.error ?? new Error("Cannot load game data. Transaction aborted or encountered an error."));
     };
@@ -109,7 +124,7 @@ export async function save(saveData: SaveData): Promise<void> {
   }
   const db = await getDB();
   return new Promise((resolve, reject) => {
-    const transaction = db.transaction(["savestring"], "readwrite", { durability: "strict" });
+    const transaction = createSaveTransaction(db, "readwrite", { durability: "strict" });
     const rejectHandler = () => {
       reject(transaction.error ?? new Error("Cannot save game data. Transaction aborted or encountered an error."));
     };
