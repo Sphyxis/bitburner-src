@@ -4,6 +4,8 @@ Bitburner supports TypeScript and React out of the box.
 
 You can write TypeScript scripts in `.ts` files and use the jsx syntax inside `.jsx` and `.tsx` files. You can run them with the `run` CLI as if they are normal JS files. For example, you can run the `timer.tsx` file in the next section by running `run timer.tsx` in the terminal tab.
 
+The in-game editor's toggle-comment command may insert JavaScript line comments in JSX markup. To comment out JSX children, use `{/* comment */}` inside the JSX element.
+
 ## Example
 
 Use `ns.printRaw` and `ns.tprintRaw` to render React elements in the logs and terminal.
