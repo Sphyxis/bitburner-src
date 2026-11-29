@@ -907,11 +907,14 @@ import nsDoc_bitburner_material_desiredsellprice_md from "../../markdown/bitburn
 import nsDoc_bitburner_material_exports_md from "../../markdown/bitburner.material.exports.md?raw";
 import nsDoc_bitburner_material_importamount_md from "../../markdown/bitburner.material.importamount.md?raw";
 import nsDoc_bitburner_material_marketprice_md from "../../markdown/bitburner.material.marketprice.md?raw";
+import nsDoc_bitburner_material_marketta1_md from "../../markdown/bitburner.material.marketta1.md?raw";
+import nsDoc_bitburner_material_marketta2_md from "../../markdown/bitburner.material.marketta2.md?raw";
 import nsDoc_bitburner_material_md from "../../markdown/bitburner.material.md?raw";
 import nsDoc_bitburner_material_name_md from "../../markdown/bitburner.material.name.md?raw";
 import nsDoc_bitburner_material_productionamount_md from "../../markdown/bitburner.material.productionamount.md?raw";
 import nsDoc_bitburner_material_productionlimit_md from "../../markdown/bitburner.material.productionlimit.md?raw";
 import nsDoc_bitburner_material_quality_md from "../../markdown/bitburner.material.quality.md?raw";
+import nsDoc_bitburner_material_smartsupplyoption_md from "../../markdown/bitburner.material.smartsupplyoption.md?raw";
 import nsDoc_bitburner_material_stored_md from "../../markdown/bitburner.material.stored.md?raw";
 import nsDoc_bitburner_md from "../../markdown/bitburner.md?raw";
 import nsDoc_bitburner_moneyrequirement_md from "../../markdown/bitburner.moneyrequirement.md?raw";
@@ -1211,6 +1214,8 @@ import nsDoc_bitburner_product_desiredsellamount_md from "../../markdown/bitburn
 import nsDoc_bitburner_product_desiredsellprice_md from "../../markdown/bitburner.product.desiredsellprice.md?raw";
 import nsDoc_bitburner_product_developmentprogress_md from "../../markdown/bitburner.product.developmentprogress.md?raw";
 import nsDoc_bitburner_product_effectiverating_md from "../../markdown/bitburner.product.effectiverating.md?raw";
+import nsDoc_bitburner_product_marketta1_md from "../../markdown/bitburner.product.marketta1.md?raw";
+import nsDoc_bitburner_product_marketta2_md from "../../markdown/bitburner.product.marketta2.md?raw";
 import nsDoc_bitburner_product_md from "../../markdown/bitburner.product.md?raw";
 import nsDoc_bitburner_product_name_md from "../../markdown/bitburner.product.name.md?raw";
 import nsDoc_bitburner_product_productionamount_md from "../../markdown/bitburner.product.productionamount.md?raw";
@@ -2555,11 +2560,14 @@ AllPages["nsDoc/bitburner.material.desiredsellprice.md"] = nsDoc_bitburner_mater
 AllPages["nsDoc/bitburner.material.exports.md"] = nsDoc_bitburner_material_exports_md;
 AllPages["nsDoc/bitburner.material.importamount.md"] = nsDoc_bitburner_material_importamount_md;
 AllPages["nsDoc/bitburner.material.marketprice.md"] = nsDoc_bitburner_material_marketprice_md;
+AllPages["nsDoc/bitburner.material.marketta1.md"] = nsDoc_bitburner_material_marketta1_md;
+AllPages["nsDoc/bitburner.material.marketta2.md"] = nsDoc_bitburner_material_marketta2_md;
 AllPages["nsDoc/bitburner.material.md"] = nsDoc_bitburner_material_md;
 AllPages["nsDoc/bitburner.material.name.md"] = nsDoc_bitburner_material_name_md;
 AllPages["nsDoc/bitburner.material.productionamount.md"] = nsDoc_bitburner_material_productionamount_md;
 AllPages["nsDoc/bitburner.material.productionlimit.md"] = nsDoc_bitburner_material_productionlimit_md;
 AllPages["nsDoc/bitburner.material.quality.md"] = nsDoc_bitburner_material_quality_md;
+AllPages["nsDoc/bitburner.material.smartsupplyoption.md"] = nsDoc_bitburner_material_smartsupplyoption_md;
 AllPages["nsDoc/bitburner.material.stored.md"] = nsDoc_bitburner_material_stored_md;
 AllPages["nsDoc/bitburner.md"] = nsDoc_bitburner_md;
 AllPages["nsDoc/bitburner.moneyrequirement.md"] = nsDoc_bitburner_moneyrequirement_md;
@@ -2859,6 +2867,8 @@ AllPages["nsDoc/bitburner.product.desiredsellamount.md"] = nsDoc_bitburner_produ
 AllPages["nsDoc/bitburner.product.desiredsellprice.md"] = nsDoc_bitburner_product_desiredsellprice_md;
 AllPages["nsDoc/bitburner.product.developmentprogress.md"] = nsDoc_bitburner_product_developmentprogress_md;
 AllPages["nsDoc/bitburner.product.effectiverating.md"] = nsDoc_bitburner_product_effectiverating_md;
+AllPages["nsDoc/bitburner.product.marketta1.md"] = nsDoc_bitburner_product_marketta1_md;
+AllPages["nsDoc/bitburner.product.marketta2.md"] = nsDoc_bitburner_product_marketta2_md;
 AllPages["nsDoc/bitburner.product.md"] = nsDoc_bitburner_product_md;
 AllPages["nsDoc/bitburner.product.name.md"] = nsDoc_bitburner_product_name_md;
 AllPages["nsDoc/bitburner.product.productionamount.md"] = nsDoc_bitburner_product_productionamount_md;

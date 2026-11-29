@@ -11507,6 +11507,10 @@ interface Product {
   size: number;
   /** A limit on the maximum amount to produce per second */
   productionLimit: number | null;
+  /** Whether Market-TA.I is enabled for the product across the division. */
+  marketTa1: boolean;
+  /** Whether Market-TA.II is enabled for the product across the division. */
+  marketTa2: boolean;
 }
 
 /**
@@ -11524,7 +11528,7 @@ interface Material {
   demand: number | undefined;
   /** Competition for the material, only present if "Market Research - Competition" unlocked */
   competition: number | undefined;
-  /** Amount of material purchased from the market last cycle */
+  /** Planned material purchase rate per second. Smart Supply can update this rate. */
   buyAmount: number;
   /** Amount of material sold last cycle */
   actualSellAmount: number;
@@ -11542,6 +11546,12 @@ interface Material {
   exports: Export[];
   /** A limit on the maximum amount to produce per second */
   productionLimit: number | null;
+  /** How Smart Supply accounts for this material when calculating purchases. */
+  smartSupplyOption: CorpSmartSupplyOption;
+  /** Whether Market-TA.I is enabled for the material in this warehouse. */
+  marketTa1: boolean;
+  /** Whether Market-TA.II is enabled for the material in this warehouse. */
+  marketTa2: boolean;
 }
 
 /**

@@ -69,7 +69,7 @@ number
 
 </td><td>
 
-Amount of material purchased from the market last cycle
+Planned material purchase rate per second. Smart Supply can update this rate.
 
 
 </td></tr>
@@ -208,6 +208,44 @@ Cost to buy material
 </td></tr>
 <tr><td>
 
+[marketTa1](./bitburner.material.marketta1.md)
+
+
+</td><td>
+
+
+</td><td>
+
+boolean
+
+
+</td><td>
+
+Whether Market-TA.I is enabled for the material in this warehouse.
+
+
+</td></tr>
+<tr><td>
+
+[marketTa2](./bitburner.material.marketta2.md)
+
+
+</td><td>
+
+
+</td><td>
+
+boolean
+
+
+</td><td>
+
+Whether Market-TA.II is enabled for the material in this warehouse.
+
+
+</td></tr>
+<tr><td>
+
 [name](./bitburner.material.name.md)
 
 
@@ -279,6 +317,25 @@ number
 </td><td>
 
 Quality of the material
+
+
+</td></tr>
+<tr><td>
+
+[smartSupplyOption](./bitburner.material.smartsupplyoption.md)
+
+
+</td><td>
+
+
+</td><td>
+
+[CorpSmartSupplyOption](./bitburner.corpsmartsupplyoption.md)
+
+
+</td><td>
+
+How Smart Supply accounts for this material when calculating purchases.
 
 
 </td></tr>

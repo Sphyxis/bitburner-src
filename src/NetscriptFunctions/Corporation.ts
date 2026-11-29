@@ -229,7 +229,8 @@ export function NetscriptCorporation(): InternalAPI<NSCorporation> {
       const divisionName = helpers.string(ctx, "divisionName", _divisionName);
       const cityName = getEnumHelper("CityName").nsGetMember(ctx, _cityName);
       const materialName = getEnumHelper("CorpMaterialName").nsGetMember(ctx, _materialName, "materialName");
-      const material = getMaterial(divisionName, cityName, materialName);
+      const warehouse = getWarehouse(divisionName, cityName);
+      const material = warehouse.materials[materialName];
       const corporation = getCorporation();
       const exports = structuredClone(material.exports);
       return {
@@ -247,6 +248,9 @@ export function NetscriptCorporation(): InternalAPI<NSCorporation> {
         actualSellAmount: material.actualSellAmount,
         exports: exports,
         productionLimit: material.productionLimit,
+        smartSupplyOption: warehouse.smartSupplyOptions[materialName],
+        marketTa1: material.marketTa1,
+        marketTa2: material.marketTa2,
       };
     },
     getProduct: (ctx, _divisionName, _cityName, _productName) => {
@@ -275,6 +279,8 @@ export function NetscriptCorporation(): InternalAPI<NSCorporation> {
         designInvestment: product.designInvestment,
         size: product.size,
         productionLimit: cityData.productionLimit,
+        marketTa1: product.marketTa1,
+        marketTa2: product.marketTa2,
       };
     },
     purchaseWarehouse: (ctx, _divisionName, _cityName) => {

@@ -277,6 +277,35 @@ function setUpOffice(ns: NSFull, divisionName: string, city: CityName): void {
 }
 
 describe("production", () => {
+  test("material and product data include Smart Supply and Market-TA settings", () => {
+    const ns = getNS();
+    const api = ns.corporation;
+    setUpCorp(ns, ["Smart Supply"]);
+    const division = "Healthcare";
+    const city = CityName.Sector12;
+    api.expandIndustry("Healthcare", division);
+    getDivision(division).researched.add("Market-TA.I").add("Market-TA.II");
+    api.makeProduct(division, city, "Product", 1e9, 1e9);
+
+    expect(api.getMaterial(division, city, "Food")).toMatchObject({
+      smartSupplyOption: "leftovers",
+      marketTa1: false,
+      marketTa2: false,
+    });
+    expect(api.getProduct(division, city, "Product")).toMatchObject({ marketTa1: false, marketTa2: false });
+
+    api.setSmartSupplyOption(division, city, "Food", "imports");
+    api.setMaterialMarketTA1(division, city, "Food", true);
+    api.setProductMarketTA2(division, "Product", true);
+
+    expect(api.getMaterial(division, city, "Food")).toMatchObject({
+      smartSupplyOption: "imports",
+      marketTa1: true,
+      marketTa2: false,
+    });
+    expect(api.getProduct(division, city, "Product")).toMatchObject({ marketTa1: false, marketTa2: true });
+  });
+
   test("limitMaterialProduction 1", () => {
     const ns = getNS();
     setUpCorp(ns, ["Smart Supply"]);

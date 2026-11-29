@@ -4,7 +4,7 @@
 
 ## Material.buyAmount property
 
-Amount of material purchased from the market last cycle
+Planned material purchase rate per second. Smart Supply can update this rate.
 
 **Signature:**
 

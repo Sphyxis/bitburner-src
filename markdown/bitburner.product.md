@@ -208,6 +208,44 @@ Effective rating in the specific city
 </td></tr>
 <tr><td>
 
+[marketTa1](./bitburner.product.marketta1.md)
+
+
+</td><td>
+
+
+</td><td>
+
+boolean
+
+
+</td><td>
+
+Whether Market-TA.I is enabled for the product across the division.
+
+
+</td></tr>
+<tr><td>
+
+[marketTa2](./bitburner.product.marketta2.md)
+
+
+</td><td>
+
+
+</td><td>
+
+boolean
+
+
+</td><td>
+
+Whether Market-TA.II is enabled for the product across the division.
+
+
+</td></tr>
+<tr><td>
+
 [name](./bitburner.product.name.md)
 
 
