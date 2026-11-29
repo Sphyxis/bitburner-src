@@ -38,6 +38,7 @@ let command = "";
 
 export function TerminalInput(): React.ReactElement {
   const terminalInput = useRef<HTMLInputElement>(null);
+  const lastKilledText = useRef("");
 
   const [value, setValue] = useState(command);
   const [postUpdateValue, setPostUpdateValue] = useState<{ postUpdate: () => void } | null>();
@@ -115,6 +116,18 @@ export function TerminalInput(): React.ReactElement {
     if (start === null) return;
     const inputText = ref.value;
 
+    function killText(from: number, to: number) {
+      const removed = inputText.slice(from, to);
+      if (!removed) return;
+
+      lastKilledText.current = removed;
+      saveValue(inputText.slice(0, from) + inputText.slice(to), () => {
+        terminalInput.current?.setSelectionRange(from, from);
+      });
+      setPossibilities([]);
+      resetSearch();
+    }
+
     switch (mod) {
       case "backspace":
         if (start > 0 && start <= inputLength + 1) {
@@ -124,12 +137,7 @@ export function TerminalInput(): React.ReactElement {
       case "deletewordbefore": // Delete rest of word before the cursor
         for (let delStart = start - 1; delStart > -2; --delStart) {
           if ((inputText.charAt(delStart) === KEY.SPACE || delStart === -1) && delStart !== start - 1) {
-            saveValue(inputText.substr(0, delStart + 1) + inputText.substr(start), () => {
-              // Move cursor to correct location
-              // foo bar |baz bum --> foo |baz bum
-              const ref = terminalInput.current;
-              ref?.setSelectionRange(delStart + 1, delStart + 1);
-            });
+            killText(delStart + 1, start);
             return;
           }
         }
@@ -137,22 +145,30 @@ export function TerminalInput(): React.ReactElement {
       case "deletewordafter": // Delete rest of word after the cursor, including trailing space
         for (let delStart = start + 1; delStart <= value.length + 1; ++delStart) {
           if (inputText.charAt(delStart) === KEY.SPACE || delStart === value.length + 1) {
-            saveValue(inputText.substr(0, start) + inputText.substr(delStart + 1), () => {
-              // Move cursor to correct location
-              // foo bar |baz bum --> foo bar |bum
-              const ref = terminalInput.current;
-              ref?.setSelectionRange(start, start);
-            });
+            killText(start, delStart + 1);
             return;
           }
         }
         break;
       case "clearafter": // Deletes everything after cursor
-        saveValue(inputText.substr(0, start));
+        killText(start, inputText.length);
         break;
       case "clearbefore": // Deletes everything before cursor
-        saveValue(inputText.substr(start), () => moveTextCursor("home"));
+        killText(0, start);
         break;
+      case "yank": {
+        const stop = ref.selectionEnd;
+        const text = lastKilledText.current;
+        if (stop === null || !text) break;
+
+        const cursor = start + text.length;
+        saveValue(inputText.slice(0, start) + text + inputText.slice(stop), () => {
+          terminalInput.current?.setSelectionRange(cursor, cursor);
+        });
+        setPossibilities([]);
+        resetSearch();
+        break;
+      }
       case "clearall": // Deletes everything in the input
         saveValue("");
         resetSearch();
@@ -333,7 +349,10 @@ export function TerminalInput(): React.ReactElement {
     }
 
     // Select next command
-    if (event.key === KEY.DOWN_ARROW || (Settings.EnableBashHotkeys && event.key === KEY.M && event.ctrlKey)) {
+    if (
+      event.key === KEY.DOWN_ARROW ||
+      (Settings.EnableBashHotkeys && event.ctrlKey && (event.key === KEY.N || event.key === KEY.M))
+    ) {
       if (Settings.EnableBashHotkeys) {
         event.preventDefault();
       }
@@ -432,6 +451,11 @@ export function TerminalInput(): React.ReactElement {
         event.preventDefault();
         modifyInput("clearafter");
       }
+
+      if (event.key === KEY.Y && event.ctrlKey) {
+        event.preventDefault();
+        modifyInput("yank");
+      }
     }
   }
 
@@ -502,6 +526,7 @@ type Modification =
   | "deletewordbefore"
   | "deletewordafter"
   | "clearbefore"
-  | "clearafter";
+  | "clearafter"
+  | "yank";
 
 type Location = "home" | "end" | "prevchar" | "nextchar" | "prevword" | "nextword";

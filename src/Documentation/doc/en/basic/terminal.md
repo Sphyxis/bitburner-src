@@ -2,7 +2,31 @@
 
 The Terminal is a console emulator program that lets you interface with other [Servers](servers.md) in the game.
 It can be accessed by clicking the `Terminal` tab on the navigation menu on the left-hand side of the game (you may need to expand the 'Hacking' header in order to see the `Terminal` tab).
-Alternatively, the shortcut Alt + t can be used to open the Terminal.
+The default shortcut to open the Terminal is Alt + T.
+
+## Keyboard Shortcuts
+
+Use **Options → Key Binding** to view or change navigation and Script Editor shortcuts.
+
+| Terminal shortcut | Action                           |
+| ----------------- | -------------------------------- |
+| Up / Down         | Browse command history           |
+| Tab               | Complete the command or argument |
+| Ctrl + L          | Clear Terminal output            |
+
+Turn on **Options → Misc → Enable bash hotkeys** for more Terminal shortcuts.
+
+| Bash shortcut       | Action                                                              |
+| ------------------- | ------------------------------------------------------------------- |
+| Ctrl + P / Ctrl + N | Move to the previous or next command                                |
+| Ctrl + A / Ctrl + E | Move to the start or end of the line                                |
+| Ctrl + B / Ctrl + F | Move back or forward one character                                  |
+| Alt + B / Alt + F   | Move back or forward one word                                       |
+| Ctrl + H / Ctrl + D | Delete the previous character                                       |
+| Ctrl + W / Alt + D  | Delete the previous or next word                                    |
+| Ctrl + U / Ctrl + K | Delete to the start or end of the line                              |
+| Ctrl + Y            | Insert the text removed by Ctrl + U, Ctrl + K, Ctrl + W, or Alt + D |
+| Ctrl + C            | Clear the input when no text is selected                            |
 
 ## Filesystem (Directories)
 

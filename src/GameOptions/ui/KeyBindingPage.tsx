@@ -80,6 +80,7 @@ function determineConflictKeys(
   if (
     Settings.EnableBashHotkeys &&
     (isKeyCombinationPressed(newCombination, { control: true, key: KEY.M }) ||
+      isKeyCombinationPressed(newCombination, { control: true, key: KEY.N }) ||
       isKeyCombinationPressed(newCombination, { control: true, key: KEY.P }) ||
       isKeyCombinationPressed(newCombination, { control: true, key: KEY.C }) ||
       isKeyCombinationPressed(newCombination, { control: true, key: KEY.A }) ||
@@ -93,7 +94,8 @@ function determineConflictKeys(
       isKeyCombinationPressed(newCombination, { control: true, key: KEY.W }) ||
       isKeyCombinationPressed(newCombination, { alt: true, key: KEY.D }) ||
       isKeyCombinationPressed(newCombination, { control: true, key: KEY.U }) ||
-      isKeyCombinationPressed(newCombination, { control: true, key: KEY.K }))
+      isKeyCombinationPressed(newCombination, { control: true, key: KEY.K }) ||
+      isKeyCombinationPressed(newCombination, { control: true, key: KEY.Y }))
   ) {
     conflicts.add("Bash hotkeys");
   }
