@@ -4123,7 +4123,9 @@ export interface Bladeburner {
    *
    * Returns the amount of accumulated “bonus time” (milliseconds) for the Bladeburner mechanic.
    *
-   * “Bonus time” is accumulated when the game is offline or if the game is inactive in the browser.
+   * Offline or inactive play can build up bonus time. Bladeburner processes whole seconds, so this function can
+   * return 200–800 ms during normal play while the next second is accumulating. Use {@link Bladeburner.nextUpdate}
+   * to wait for Bladeburner's next update.
    *
    * “Bonus time” makes the game progress faster, up to 5x the normal speed.
    * For example, if an action takes 30 seconds to complete, but you’ve accumulated over
