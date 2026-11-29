@@ -111,7 +111,7 @@ export function generateRandomContractOnHome(): void {
 export const generateDummyContract = (problemType: CodingContractName, server: BaseServer): string | null => {
   if (!CodingContractTypes[problemType]) throw new Error(`Invalid problem type: '${problemType}'`);
 
-  const contractFn = getRandomFilename(server);
+  const contractFn = getRandomFilename(server, "dummy-contract");
   if (contractFn == null) {
     return null;
   }
@@ -209,10 +209,10 @@ export function getRandomServer(): BaseServer | null {
  * Callers of this function must return early and not generate a contract when it happens. It likely happens when there
  * are ~240k contracts on the specified server.
  */
-export function getRandomFilename(server: BaseServer): ContractFilePath | null {
-  const contractFn = `contract-${getRandomAlphanumericString(6)}.cct`;
+export function getRandomFilename(server: BaseServer, prefix = "contract"): ContractFilePath | null {
+  const contractFn = `${prefix}-${getRandomAlphanumericString(6)}.cct`;
   // Return null if there is a contract with the same name.
-  if (server.contracts.filter((c: CodingContract) => c.fn === contractFn).length) {
+  if (server.getContract(contractFn)) {
     return null;
   }
   const validatedPath = resolveContractFilePath(contractFn);

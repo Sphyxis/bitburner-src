@@ -50,6 +50,7 @@ For example, some contracts have long solutions while others have even longer so
 You might want to use the APIs to automate the process of submitting your solution rather than copy and paste a long solution into an answer box.
 The APIs can also be used to find out useful information about a contract including the number of attempts you have left, the type of contract and its difficulty.
 It can also be used to test your algorithm for a specific contract type by [spawning dummy contracts](../../../../../markdown/bitburner.codingcontract.createdummycontract.md).
+New dummy contracts have filenames beginning with `dummy-contract-`.
 
 However, using the APIs comes at a cost.
 Like most functions in other APIs, almost all of the functions in the APIs have a RAM cost.

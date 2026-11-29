@@ -46,7 +46,10 @@ describe("Generator", () => {
     assertNumberOfContracts(1, [Player.getHomeComputer()]);
   });
   test("generateDummyContract", () => {
-    generateDummyContract(CodingContractName.FindLargestPrimeFactor, Player.getHomeComputer());
+    const home = Player.getHomeComputer();
+    const filename = generateDummyContract(CodingContractName.FindLargestPrimeFactor, home);
+    expect(filename).toMatch(/^dummy-contract-[a-z0-9]{6}\.cct$/i);
+    expect(home.contracts[0].fn).toBe(filename);
     assertNumberOfContracts(1, GetAllServers());
   });
   // generateContract is flexible. All properties in IGenerateContractParams are optional. This test checks the usage in
