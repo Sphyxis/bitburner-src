@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect } from "react";
 
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
@@ -18,7 +18,8 @@ import { DocumentationAutocomplete } from "./DocumentationAutocomplete";
 
 export function DocumentationRoot({ docPage }: { docPage?: string }): React.ReactElement {
   const history = useHistory();
-  const [deepLink, setDeepLink] = useState(docPage);
+  const { pop, push } = history;
+  const canGoBack = history.pages.length > 0;
   const navigator = {
     /**
      * This function is used for navigating inside the documentation tab.
@@ -47,17 +48,20 @@ export function DocumentationRoot({ docPage }: { docPage?: string }): React.Reac
     };
   }, [history]);
 
-  useEffect(() => {
-    if (!deepLink) {
-      return;
-    }
-    history.push(asFilePath(deepLink));
-    setDeepLink(undefined);
-  }, [deepLink, history]);
+  useLayoutEffect(() => {
+    if (docPage) push(asFilePath(docPage));
+  }, [docPage, push]);
 
   useEffect(() => {
-    setDeepLink(docPage);
-  }, [docPage]);
+    const handleMouseUp = (event: MouseEvent) => {
+      // Button 3 is the mouse's Back button. Consume its browser navigation while viewing the docs.
+      if (event.button !== 3) return;
+      event.preventDefault();
+      if (canGoBack) pop();
+    };
+    window.addEventListener("mouseup", handleMouseUp);
+    return () => window.removeEventListener("mouseup", handleMouseUp);
+  }, [canGoBack, pop]);
 
   useEffect(() => {
     /**
@@ -81,7 +85,7 @@ export function DocumentationRoot({ docPage }: { docPage?: string }): React.Reac
         bgcolor={Settings.theme.backgroundprimary}
         alignItems="center"
       >
-        <Button onClick={() => history.pop()} disabled={history.pages.length === 0}>
+        <Button onClick={pop} disabled={!canGoBack}>
           Back
         </Button>
         <Button onClick={() => history.home()} disabled={history.pages.length === 0}>
@@ -96,7 +100,7 @@ export function DocumentationRoot({ docPage }: { docPage?: string }): React.Reac
       </Box>
       <Box sx={{ paddingTop: "50px", maxWidth: "lg" }}>
         <Navigator.Provider value={navigator}>
-          <MD pageFilePath={deepLink ? asFilePath(deepLink) : history.page} />
+          <MD pageFilePath={history.page} />
         </Navigator.Provider>
       </Box>
     </>
